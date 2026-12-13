@@ -75,10 +75,13 @@ def render(g):
       <div class="feat-btns">
         <a href="game.html?id={g["id"]}" class="btn-solid">View Game</a>
         <a href="{g["youtube"]}" class="btn-ghost feat-play" target="_blank" rel="noopener noreferrer">
-          <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1.2v9.6L10.4 6z" fill="currentColor"/></svg>
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8M10 15V9l5.2 3z"/></svg>
           Watch Gameplay
         </a>
-        <a href="{g["store"].replace("&", "&amp;")}" class="btn-ghost" target="_blank" rel="noopener noreferrer">Google Play</a>
+        <a href="{g["store"].replace("&", "&amp;")}" class="btn-ghost feat-store" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 20.5V3.5c0-.59.34-1.11.84-1.35L13.69 12 3.84 21.85A1.5 1.5 0 0 1 3 20.5m13.81-5.38L6.05 21.34l8.49-8.49zm3.35-4.31c.34.27.59.69.59 1.19 0 .5-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5zM6.05 2.66l10.76 6.22-2.27 2.27z"/></svg>
+          Google Play
+        </a>
       </div>
     </div>
   </div>
