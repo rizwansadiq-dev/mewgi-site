@@ -261,6 +261,81 @@
   .hero h1{max-width:920px}
   .hero p{max-width:560px}
 }
+/* FEATURED GAME */
+.featured{max-width:1320px;margin:0 auto;padding:clamp(56px,5vw,92px) 56px 0}
+.featured-inner{
+  position:relative;overflow:hidden;
+  border-radius:clamp(18px,1.6vw,28px);
+  border:1px solid rgba(139,92,246,.28);
+  background:
+    radial-gradient(ellipse 70% 120% at 10% 0%,rgba(139,92,246,.20),transparent 62%),
+    radial-gradient(ellipse 60% 110% at 100% 100%,rgba(34,211,238,.10),transparent 60%),
+    linear-gradient(135deg,#17102e 0%,#0c1225 100%);
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(26px,3.2vw,56px);align-items:center;
+  padding:clamp(24px,2.6vw,48px);
+}
+.feat-media{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.9vw,16px);align-items:center;padding:clamp(6px,.8vw,14px) 0}
+.feat-media::before{
+  content:"";position:absolute;inset:8% 4%;z-index:0;
+  background:radial-gradient(ellipse at center,rgba(139,92,246,.30),transparent 68%);
+  filter:blur(26px);pointer-events:none;
+}
+.feat-shot{position:relative;z-index:1;width:100%;height:auto;display:block;filter:drop-shadow(0 16px 30px rgba(0,0,0,.5))}
+.feat-shot.mid{transform:scale(1.09);z-index:2}
+@media(prefers-reduced-motion:no-preference){
+  .feat-shot{transition:transform .35s ease}
+  .featured-inner:hover .feat-shot.mid{transform:scale(1.13)}
+}
+.feat-body{min-width:0}
+.feat-badge{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:clamp(14px,1.2vw,20px);
+  padding:6px 14px;border-radius:100px;
+  background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.35);
+  font-size:clamp(11px,.78vw,13.5px);font-weight:800;letter-spacing:1.2px;
+  text-transform:uppercase;color:#6ee7b7;
+}
+.feat-dot{width:7px;height:7px;border-radius:50%;background:#34d399;animation:feat-pulse 2s ease-in-out infinite}
+@keyframes feat-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.82)}}
+.feat-head{display:flex;align-items:center;gap:clamp(14px,1.3vw,22px);margin-bottom:clamp(12px,1vw,18px)}
+.feat-icon{
+  flex:none;width:clamp(56px,5.2vw,86px);height:clamp(56px,5.2vw,86px);
+  border-radius:clamp(14px,1.3vw,22px);display:block;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 10px 26px rgba(0,0,0,.45);
+}
+.feat-headtext{min-width:0}
+.feat-genre{font-size:clamp(11.5px,.82vw,14px);font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:#a78bfa;margin-bottom:8px}
+.feat-title{font-size:clamp(26px,2.7vw,46px);font-weight:900;color:#fff;letter-spacing:-.03em;line-height:1.08}
+.feat-text{font-size:clamp(15px,1.05vw,19px);color:var(--muted);line-height:1.75;max-width:48ch;margin-bottom:clamp(22px,2vw,32px)}
+.feat-metrics{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:clamp(16px,1.6vw,26px);
+  padding-top:clamp(20px,1.8vw,28px);border-top:1px solid var(--border);
+  margin-bottom:clamp(24px,2.2vw,34px);
+}
+.feat-metric .n{font-size:clamp(21px,1.85vw,32px);font-weight:900;color:#fff;letter-spacing:-.02em;line-height:1.1}
+.feat-metric .l{font-size:clamp(11px,.78vw,13.5px);color:var(--muted);margin-top:7px;letter-spacing:.3px;line-height:1.35}
+.feat-btns{display:flex;gap:12px;flex-wrap:nowrap}
+.feat-btns .btn-solid,.feat-btns .btn-ghost{font-size:clamp(15px,1.05vw,18px);white-space:nowrap}
+@media(max-width:620px){
+  .feat-btns{flex-wrap:wrap}
+}
+.feat-play{display:inline-flex;align-items:center;gap:9px}
+.feat-play svg{width:1em;height:1em}
+@media(max-width:980px){
+  .featured-inner{grid-template-columns:1fr;gap:26px}
+  .feat-text{max-width:none}
+}
+@media(max-width:860px){
+  .featured{padding:48px 20px 0}
+}
+@media(max-width:480px){
+  .feat-metrics{gap:16px 14px}
+}
+@media(min-width:1600px){
+  .featured{max-width:1480px;padding-left:72px;padding-right:72px}
+}
 </style>
 </head>
 <body>
@@ -310,6 +385,42 @@
     <div class="hero-stat"><div class="n" data-target="500" data-suffix="K+">0</div><div class="l">Downloads</div></div>
     <div class="hero-stat"><div class="n" data-target="4.7" data-suffix="★" data-decimal="1">0</div><div class="l">Avg. Rating</div></div>
     <div class="hero-stat"><div class="n" data-target="15" data-suffix="+">0</div><div class="l">Countries</div></div>
+  </div>
+</section>
+
+<!-- FEATURED GAME -->
+<section class="featured" id="featured">
+  <div class="featured-inner">
+    <div class="feat-media">
+      <img class="feat-shot" src="assets/games/cattown/1.png" alt="Cat Town: Idle Tycoon gameplay screenshot 1">
+      <img class="feat-shot mid" src="assets/games/cattown/2.png" alt="Cat Town: Idle Tycoon gameplay screenshot 2">
+      <img class="feat-shot" src="assets/games/cattown/3.png" alt="Cat Town: Idle Tycoon gameplay screenshot 3">
+    </div>
+    <div class="feat-body">
+      <div class="feat-badge"><span class="feat-dot"></span>Now Scaling</div>
+      <div class="feat-head">
+        <img class="feat-icon" src="assets/games/cattown/icon.jpg" alt="Cat Town: Idle Tycoon icon" width="86" height="86">
+        <div class="feat-headtext">
+          <div class="feat-genre">Featured Game · Idle Tycoon</div>
+          <h2 class="feat-title">Cat Town: Idle Tycoon</h2>
+        </div>
+      </div>
+      <p class="feat-text">Our strongest performer to date. Players are staying far longer than the casual average, and the numbers keep holding as we scale.</p>
+      <div class="feat-metrics">
+        <div class="feat-metric"><div class="n">35&ndash;45<span style="font-size:.6em;font-weight:800"> min</span></div><div class="l">Avg. Playtime</div></div>
+        <div class="feat-metric"><div class="n">32%</div><div class="l">D1 Retention</div></div>
+        <div class="feat-metric"><div class="n">&lt;&thinsp;$1</div><div class="l">CPI</div></div>
+        <div class="feat-metric"><div class="n">6</div><div class="l">Rewarded Ads / User</div></div>
+      </div>
+      <div class="feat-btns">
+        <a href="game.html?id=cattown" class="btn-solid">View Game</a>
+        <a href="https://www.youtube.com/watch?v=ny-P2L_NGj4" class="btn-ghost feat-play" target="_blank" rel="noopener noreferrer">
+          <svg width="13" height="13" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1.2v9.6L10.4 6z" fill="currentColor"/></svg>
+          Watch Gameplay
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=com.MidoriGames.CatTownIdleTycoon&amp;hl=en" class="btn-ghost" target="_blank" rel="noopener noreferrer">Google Play</a>
+      </div>
+    </div>
   </div>
 </section>
 
